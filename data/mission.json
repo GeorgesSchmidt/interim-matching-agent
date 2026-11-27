@@ -1,0 +1,52 @@
+[
+  {
+    "id": "M001",
+    "poste": "Cariste CACES 3",
+    "secteur": "Logistique",
+    "ville": "Montreuil",
+    "horaires": "Nuit",
+    "competences": ["CACES 3", "Gestion de stock", "Port de charges"],
+    "permis_requis": false,
+    "duree_semaines": 8
+  },
+  {
+    "id": "M002",
+    "poste": "Préparateur de commandes",
+    "secteur": "Logistique",
+    "ville": "Bobigny",
+    "horaires": "Jour",
+    "competences": ["Préparation de commandes", "Scanner", "Port de charges"],
+    "permis_requis": false,
+    "duree_semaines": 4
+  },
+  {
+    "id": "M003",
+    "poste": "Agent d'accueil aéroportuaire",
+    "secteur": "Aéroportuaire",
+    "ville": "Roissy-en-France",
+    "horaires": "Décalés",
+    "competences": ["Accueil", "Anglais", "Gestion de flux"],
+    "permis_requis": true,
+    "duree_semaines": 12
+  },
+  {
+    "id": "M004",
+    "poste": "Aide-soignant",
+    "secteur": "Santé",
+    "ville": "Paris 20e",
+    "horaires": "Jour",
+    "competences": ["Diplôme d'aide-soignant", "Soins d'hygiène", "Travail en équipe"],
+    "permis_requis": false,
+    "duree_semaines": 6
+  },
+  {
+    "id": "M005",
+    "poste": "Chauffeur livreur VL",
+    "secteur": "Transport",
+    "ville": "Vincennes",
+    "horaires": "Jour",
+    "competences": ["Permis B", "Livraison", "Relation client"],
+    "permis_requis": true,
+    "duree_semaines": 10
+  }
+]
