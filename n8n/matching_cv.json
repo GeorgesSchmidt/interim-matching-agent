@@ -1,0 +1,219 @@
+{
+  "name": "Matching CV",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Nouveau CV à analyser",
+        "formDescription": "Collez un CV fictif. L'agent propose jusqu'à 3 missions ; un recruteur valide.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Identifiant",
+              "placeholder": "cv_005",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "CV",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0fb30be3-4060-42b7-b6c8-8546ee69d0ec",
+      "name": "On form submission",
+      "webhookId": "e11933e6-72ef-4d90-b235-fbddfe28d272"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "CV",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "39a52290-5275-4ca5-aaf5-ac78e51b53d4",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/projet/cvs/{{ $('On form submission').item.json.Identifiant }}.md",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1194b485-8633-4251-9493-0a8ea3777f24",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:18789/hooks/agent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"Fais le matching du CV {{ $('On form submission').item.json.Identifiant }}.\",\n  \"name\": \"n8n\",\n  \"agentId\": \"main\",\n  \"deliver\": false,\n  \"waitForCompletion\": true\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "8dfaf325-9c7e-4d08-b348-41b7b4a35d8a",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "hZm07rHOzBWv1Ubg",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileSelector": "=/projet/resultats/matching_{{ $('On form submission').item.json.Identifiant }}.md",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "1c03c42a-21b4-4725-a424-69f7259055c0",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "destinationKey": "rapport",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "e6f91b7d-2d04-49de-9946-db58e882466c",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "={{ $json.rapport.replace(/\\n/g, '<br>') }}"
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "60cad626-7598-46c7-bab9-0849956ac561",
+      "name": "Form",
+      "webhookId": "b1769267-8a1e-4862-b419-22600a8254e5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e8d45324-7484-41cd-8f16-396394dc1524",
+  "meta": {
+    "instanceId": "46500c22fbdd620497ae93a86356641e24e91b9d9ae27cfd40eb9c1f253752f7"
+  },
+  "nodeGroups": [],
+  "id": "Yg3C7c57qKFhxsm7",
+  "tags": []
+}

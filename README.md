@@ -75,6 +75,36 @@ Dans l'application OpenClaw, ouvrir une nouvelle session puis :
 - choisir le mode d'autorisation **« Me demander »** plutôt que « Accès complet » ;
 - choisir un modèle économique (par exemple Claude Sonnet) ;
 - envoyer : `Fais le matching du CV cv_001.`
+  
+## Démo avec n8n
+
+Un workflow n8n permet de lancer un matching depuis un simple formulaire web :
+
+```
+Formulaire (identifiant + CV) → enregistrement du CV → agent OpenClaw (hook) → lecture du rapport → affichage
+```
+
+### Lancer n8n
+
+```bash
+docker compose up -d
+```
+
+n8n est accessible sur http://localhost:5678 (uniquement en local).
+Le conteneur ne voit que `data/cvs` et `resultats/`.
+
+### Configurer
+
+1. Dans OpenClaw, activer les hooks entrants (`hooks.enabled`, `hooks.token`, `hooks.allowedAgentIds ["main"]`).
+2. Dans n8n, importer `n8n/matching_cv.json` (menu « ... » → Import JSON).
+3. Sur le nœud HTTP Request, créer une credential **Bearer Auth** avec le jeton des hooks.
+   Le jeton reste dans n8n et n'est jamais commité.
+
+### Utiliser
+
+Cliquer sur « Execute », coller un CV fictif avec un identifiant `cv_XXX`.
+Le rapport de l'agent s'affiche à la fin du formulaire (environ 1 à 2 minutes).
+
 
 ## Sécurité
 

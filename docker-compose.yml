@@ -1,0 +1,20 @@
+# n8n en local pour orchestrer l'agent OpenClaw (démo).
+# Interface : http://localhost:5678
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    ports:
+      - "127.0.0.1:5678:5678"   # accessible uniquement depuis ce Mac
+    environment:
+      - GENERIC_TIMEZONE=Europe/Paris
+      - TZ=Europe/Paris
+      - N8N_RESTRICT_FILE_ACCESS_TO=/projet   # n8n ne lit/écrit que dans /projet
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./data/cvs:/projet/cvs
+      - ./resultats:/projet/resultats
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # pour joindre la gateway OpenClaw du Mac
+
+volumes:
+  n8n_data:
