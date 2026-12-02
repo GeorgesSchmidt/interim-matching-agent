@@ -44,7 +44,7 @@
         0
       ],
       "id": "39a52290-5275-4ca5-aaf5-ac78e51b53d4",
-      "name": "Convert to File"
+      "name": "Convertir le CV"
     },
     {
       "parameters": {
@@ -59,7 +59,7 @@
         0
       ],
       "id": "1194b485-8633-4251-9493-0a8ea3777f24",
-      "name": "Read/Write Files from Disk"
+      "name": "Enregistrer le CV"
     },
     {
       "parameters": {
@@ -81,7 +81,7 @@
         0
       ],
       "id": "8dfaf325-9c7e-4d08-b348-41b7b4a35d8a",
-      "name": "HTTP Request",
+      "name": "Agent OpenClaw",
       "credentials": {
         "httpBearerAuth": {
           "id": "hZm07rHOzBWv1Ubg",
@@ -101,7 +101,7 @@
         0
       ],
       "id": "1c03c42a-21b4-4725-a424-69f7259055c0",
-      "name": "Read/Write Files from Disk1"
+      "name": "Lire le rapport"
     },
     {
       "parameters": {
@@ -116,23 +116,38 @@
         0
       ],
       "id": "e6f91b7d-2d04-49de-9946-db58e882466c",
-      "name": "Extract from File"
+      "name": "Extraire le texte"
     },
     {
       "parameters": {
         "operation": "completion",
         "respondWith": "showText",
-        "responseText": "={{ $json.rapport.replace(/\\n/g, '<br>') }}"
+        "responseText": "=<div style=\"font-family: Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 24px; line-height: 1.5;\">{{ $json.data }}</div>"
       },
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.6,
       "position": [
-        1344,
+        1568,
         0
       ],
       "id": "60cad626-7598-46c7-bab9-0849956ac561",
-      "name": "Form",
+      "name": "Afficher le rapport",
       "webhookId": "b1769267-8a1e-4862-b419-22600a8254e5"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{ $json.rapport }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        1.3729502133713254
+      ],
+      "id": "bed96fc0-93e4-45a5-8909-f2b110e65f24",
+      "name": "Markdown"
     }
   ],
   "pinData": {},
@@ -141,62 +156,73 @@
       "main": [
         [
           {
-            "node": "Convert to File",
+            "node": "Convertir le CV",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Convert to File": {
+    "Convertir le CV": {
       "main": [
         [
           {
-            "node": "Read/Write Files from Disk",
+            "node": "Enregistrer le CV",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read/Write Files from Disk": {
+    "Enregistrer le CV": {
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "Agent OpenClaw",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "HTTP Request": {
+    "Agent OpenClaw": {
       "main": [
         [
           {
-            "node": "Read/Write Files from Disk1",
+            "node": "Lire le rapport",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read/Write Files from Disk1": {
+    "Lire le rapport": {
       "main": [
         [
           {
-            "node": "Extract from File",
+            "node": "Extraire le texte",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Extract from File": {
+    "Extraire le texte": {
       "main": [
         [
           {
-            "node": "Form",
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Afficher le rapport",
             "type": "main",
             "index": 0
           }
@@ -209,7 +235,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "e8d45324-7484-41cd-8f16-396394dc1524",
+  "versionId": "44f57bcb-4b7d-498a-b031-1354db524321",
   "meta": {
     "instanceId": "46500c22fbdd620497ae93a86356641e24e91b9d9ae27cfd40eb9c1f253752f7"
   },
