@@ -20,12 +20,15 @@ Le projet sert de démonstration : il montre comment brancher un agent [OpenClaw
 
 ```mermaid
 flowchart LR
-    R[Recruteur] -->|demande| A[Agent OpenClaw<br/>SOUL.md · AGENTS.md · TOOLS.md]
-    A -->|outils MCP, stdio| S[Serveur MCP<br/>interim-matching]
-    S --> M[(data/missions.json)]
-    S --> C[(data/cvs/*.md)]
-    S --> O[resultats/matching_cv_XXX.md]
-    O -->|relecture| R
+    R["Recruteur"] -->|"colle un CV"| F["Formulaire n8n"]
+    F -->|"enregistre le CV"| D[("data/cvs")]
+    F -->|"appelle l'agent (hook)"| A["Agent OpenClaw<br/>(Claude Sonnet)"]
+    A -->|"4 outils MCP"| S["Serveur MCP<br/>(Python)"]
+    S -->|"lit"| D
+    S -->|"lit"| M[("missions.json")]
+    S -->|"écrit le rapport"| RES[("resultats")]
+    RES -->|"lu par n8n"| F
+    F -->|"affiche le rapport"| R
 ```
 
 | Outil MCP | Rôle |
